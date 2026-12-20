@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manuel d'utilisation — AAD Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="./">AAD <span>Studio</span></a>
+  <nav><a href="./">Accueil</a><a href="./#styles">Styles</a><a href="./#graffiti">Graffiti</a><a href="manuel.html">Manuel</a><a href="./#beta">Télécharger</a></nav>
+  <div class="langue"><a class="on" href="manuel.html">FR</a><a href="en/manual.html">EN</a></div>
+</div></header>
+<div class="wrap manuel">
+<aside class="sommaire"><b>Sommaire</b><a href="#installer">1. Installer AAD Studio</a><a href="#fenetre">2. Découvrir la fenêtre</a><a href="#premier">3. Ton premier dessin en 5 minutes</a><a href="#calques">4. Calques et recettes</a><a href="#photo">5. Dessiner une photo</a><a href="#creations">6. Créations et texte</a><a href="#graffiti">7. Habiller une pièce graffiti</a><a href="#traits">8. Effets sur les traits</a><a href="#importer">9. Importer un SVG ou un objet 3D</a><a href="#groupes">10. Groupes, Mosaïque, Masque, Combiner</a><a href="#couleurs">11. Stylos et couleurs</a><a href="#exporter">12. Feuille et exports</a><a href="#machine">13. Tracer avec la machine</a><a href="#plugins">14. Plugins</a><a href="#raccourcis">15. Raccourcis clavier</a><a href="#aide">16. Problèmes fréquents</a></aside>
+<main>
+<h1>Manuel d'utilisation</h1>
+<p class="chapeau">Tout pour passer de ton image à un dessin tracé au stylo. Version 0.1.0 BETA.</p>
+<section id="installer">
+<h2>1. Installer AAD Studio</h2>
+<p>Télécharge le fichier qui correspond à ton ordinateur sur la <a href="./#beta">page d'accueil</a> :</p>
+<ul>
+<li><b>Mac Apple Silicon</b> (M1, M2, M3, M4) : fichier <code>.dmg</code>.</li>
+<li><b>Mac Intel</b> : fichier <code>.dmg</code>. Il faut macOS 15 ou plus récent.</li>
+<li><b>Windows 10 / 11</b> : fichier <code>.zip</code> portable, sans installation.</li>
+</ul>
+<h3>Sur Mac</h3>
+<ol>
+<li>Ouvre le <code>.dmg</code> et glisse <b>AAD Studio</b> dans le dossier <b>Applications</b>.</li>
+<li>Lance l'appli. Au premier lancement, macOS la bloque, parce qu'elle n'est pas encore signée par Apple.</li>
+<li>Va dans <b>Réglages Système &gt; Confidentialité et sécurité</b>, descends et clique sur <b>« Ouvrir quand même »</b>. Il faut le faire une seule fois.</li>
+</ol>
+<h3>Sur Windows</h3>
+<ol>
+<li>Clic droit sur le <code>.zip</code> &gt; <b>Extraire tout</b>, puis ouvre le dossier extrait.</li>
+<li>Double-clique sur <b>AAD Studio.exe</b>. Si Windows affiche « Windows a protégé votre ordinateur », clique sur <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>.</li>
+</ol>
+<div class="astuce"><b>Langue.</b> Au premier lancement, AAD Studio prend la langue de ton ordinateur. Pour la changer : menu <b>Affichage &gt; Langue / Language</b>. L'appli propose de redémarrer et rouvre ton projet.</div>
+</section>
+
+<section id="fenetre">
+<h2>2. Découvrir la fenêtre</h2>
+<img class="capture" src="images/manuel_fenetre.png" alt="La fenêtre d'AAD Studio">
+<ul>
+<li><b>En haut, la barre d'outils.</b> Une couleur par famille : bleu pour les fichiers, vert pour ajouter (image, SVG, objet 3D, création), orange pour les retouches (annuler, recadrer, gomme, ciseaux), violet pour l'affichage (zooms, planche d'essais), rouge pour l'export (SVG, PNG / JPG, GCODE). À droite, les boutons <b>Composer</b> et <b>Machine</b>.</li>
+<li><b>Juste en dessous :</b> le format de la <b>Feuille</b>, l'orientation, la <b>Marge</b> et le zoom.</li>
+<li><b>À gauche :</b> la liste des <b>Calques</b>, la <b>Recette</b> du calque choisi (ses étapes), puis les <b>Stylos</b>.</li>
+<li><b>Au centre :</b> la feuille, telle qu'elle sera tracée.</li>
+<li><b>À droite :</b> les réglages de l'étape choisie dans la recette.</li>
+</ul>
+<div class="astuce"><b>L'idée de base.</b> Chaque calque part d'une <b>source</b> (une photo, un texte, une création, un SVG, un objet 3D). On lui ajoute des <b>étapes</b>, comme une recette : vectoriser, hachurer, ajouter une ombre… Chaque étape reste modifiable à tout moment, et le dessin se recalcule tout seul.</div>
+</section>
+
+<section id="premier">
+<h2>3. Ton premier dessin en 5 minutes</h2>
+<ol>
+<li><b>Ajoute une photo :</b> bouton vert <b>Image</b> (Cmd+I). Elle apparaît sur la feuille.</li>
+<li><b>Ouvre la planche d'essais :</b> bouton violet (Cmd+T). Ta photo est dessinée dans plusieurs styles à la fois.</li>
+<li><b>Choisis un essai</b> et clique sur <b>★</b> : il devient un calque.</li>
+<li><b>Affine les réglages</b> à droite. Essaie aussi <b>🎲 Surprise !</b> pour des réglages au hasard.</li>
+<li><b>Enregistre ton projet</b> (Cmd+S). C'est un fichier <code>.aads</code>.</li>
+<li><b>Passe en mode Machine</b> (bouton en haut à droite), vérifie la simulation, puis <b>Exporter le GCODE</b>.</li>
+</ol>
+<p>Sur Windows, remplace <b>Cmd</b> par <b>Ctrl</b> dans tous les raccourcis.</p>
+</section>
+
+<section id="calques">
+<h2>4. Calques et recettes</h2>
+<ul>
+<li><b>L'œil</b> cache ou montre un calque. La <b>case</b> devant une étape la met en pause.</li>
+<li><b>＋ Ajouter une étape</b> ouvre la liste des étapes possibles pour ce calque. <b>− Retirer</b> (ou la touche Suppr) enlève l'étape choisie. La source ne se retire pas : on supprime alors le calque.</li>
+<li><b>Changer l'ordre des étapes :</b> boutons ↑ / ↓, Cmd+↑ / Cmd+↓, ou glisser l'étape. L'ordre change le dessin. Si un ordre est impossible, un message l'explique.</li>
+<li><b>Déplacer, agrandir, tourner :</b> le calque choisi est entouré d'un cadre bleu. Glisse à l'intérieur pour le déplacer, un coin pour l'agrandir, la poignée ronde pour le tourner (Maj : pas de 15°). Les valeurs exactes (X, Y, Largeur, Rotation) sont en bas du panneau de droite, avec <b>Ajuster à la feuille</b> et <b>Centrer</b>.</li>
+<li><b>Annuler / Rétablir :</b> Cmd+Z et Cmd+Maj+Z, jusqu'à 100 fois. Tout s'annule : calques, étapes, réglages, stylos, positions.</li>
+<li>Les calculs se font en arrière-plan : la fenêtre reste utilisable, et « Calcul en cours… » s'affiche en bas si ça dure.</li>
+</ul>
+</section>
+
+<section id="photo">
+<h2>5. Dessiner une photo</h2>
+<h3>Préparer l'image</h3>
+<ul>
+<li><b>Image</b> (première étape de la recette) : exposition, luminosité, contraste, miroir, redresser. La <b>Finesse du calcul</b> règle la précision : plus bas, c'est plus rapide.</li>
+<li><b>Recadrer</b> (Cmd+K) : tire les poignées, choisis un format (1:1, 4:3, comme la feuille…), tourne d'un quart de tour, puis <b>Terminé</b>.</li>
+<li><b>Détourage</b> (une étape) : garde le sujet et met le fond en blanc. Méthode <b>IA</b> (le modèle se télécharge une fois avec un bouton) ou <b>GrabCut</b> (pour un sujet sur fond uni).</li>
+</ul>
+<h3>Les six styles</h3>
+<table>
+<tr><td><b>Contour</b></td><td>Les lignes de niveau de l'image.</td></tr>
+<tr><td><b>Spirale</b></td><td>Un seul trait en spirale, qui ondule plus fort dans le sombre.</td></tr>
+<tr><td><b>Lignes ondulées</b></td><td>Des lignes parallèles qui ondulent selon les tons, avec un angle au choix.</td></tr>
+<tr><td><b>Pointillisme</b></td><td>Des points, cercles, carrés, triangles, un trait continu, ou des cellules Voronoï / Delaunay.</td></tr>
+<tr><td><b>Sketch</b></td><td>Des traits de crayon qui cherchent le sombre, comme dessinés à la main.</td></tr>
+<tr><td><b>Lignes de flux</b></td><td>Des lignes qui suivent les formes, serrées dans le sombre, sans jamais se toucher.</td></tr>
+</table>
+<p>Chaque style a ses réglages, rangés en deux niveaux : les principaux, et <b>Plus de réglages ▸</b> pour les détails. Tous sont en mm, en degrés ou en %.</p>
+<h3>La planche d'essais</h3>
+<p>Cmd+T montre ta photo dans plusieurs styles côte à côte. <b>Un essai par style</b>, <b>Variantes d'un style</b> (6 réglages au hasard) ou <b>Surprises</b>. Clique sur une vignette pour voir et changer ses réglages, puis <b>★ Garder</b> pour en faire un calque.</p>
+<h3>Zones de détail</h3>
+<p>Pour mettre plus de détail sur un visage, par exemple. Choisis la vectorisation, puis <b>＋ Dessiner une zone</b> (ellipse, rectangle ou lasso). Les réglages s'appliquent soit <b>dans les zones</b>, soit au <b>reste de l'image</b>. Le <b>Fondu</b> adoucit le passage entre les deux.</p>
+</section>
+
+<section id="creations">
+<h2>6. Créations et texte</h2>
+<p><b>＋ Nouvelle création</b> (sous les calques, ou bouton vert <b>Création</b>) ajoute un dessin sans image : <b>Lignes radiales</b>, <b>Spirographe</b>, <b>Lissajous</b>, <b>Harmonographe</b>, <b>Champ de flux</b> ou <b>Texte</b>. Chacune a ses <b>Modèles…</b> tout prêts et un bouton 🎲 Surprise.</p>
+<h3>Le texte</h3>
+<ul>
+<li><b>Lettres :</b> <b>Contours</b> (les polices de ton ordinateur, lettres creuses) ou <b>Trait simple</b> (un seul passage de stylo, plus rapide et plus net).</li>
+<li><b>Taille</b> = hauteur des majuscules en mm, puis espacement (négatif : les lettres se chevauchent), interligne et alignement.</li>
+<li><b>Superposition des lettres :</b> <b>Fondre</b> (une seule forme), <b>Empiler</b> (la lettre de devant cache celle de derrière : le style graffiti) ou <b>Croiser</b>.</li>
+<li><b>Style des lettres :</b> <b>Normal</b>, <b>Bubble</b> (gonflées et arrondies) ou <b>Blocs</b> (gros blocs carrés).</li>
+</ul>
+<h3>Travailler les lettres une par une</h3>
+<p>Bouton <b>Aa Lettres</b> au-dessus de la feuille, ou double-clic sur le texte, puis clic sur une lettre :</p>
+<ul>
+<li>glisser = déplacer, rond du haut = tourner, coins = agrandir ;</li>
+<li>flèches du clavier : 0,5 mm (Maj : 5 mm), <b>Tab</b> : lettre suivante, <b>Échap</b> : terminé ;</li>
+<li>une pastille <b>⇅</b> marque chaque croisement : un clic inverse qui passe dessus, à cet endroit seulement ;</li>
+<li><b>Flèches :</b> une pastille verte <b>+</b> marque chaque bout de trait. Un clic y colle une flèche (forme Flèche, Pointe ou Barre). <b>🎲 Au hasard</b> en pose environ 3 sur 10.</li>
+</ul>
+</section>
+
+<section id="graffiti">
+<h2>7. Habiller une pièce graffiti</h2>
+<p>Les couches s'ajoutent une par une avec <b>＋ Ajouter une étape</b>, section <b>Habillage graffiti</b>. Chacune a son propre stylo.</p>
+<table>
+<tr><td><b>Fill</b></td><td>L'intérieur des lettres. Choisis une <b>séparation</b> (Aucune, Droite, Vague, Zigzag) et glisse sa ligne directement sur la pièce. Les cartes <b>HAUT</b> et <b>BAS</b> ont chacune leur stylo et leur remplissage : Lignes, Croisées, Points, Pois, Concentrique, Plein, Vagues, Zigzag ou Vide. Lignes et Points peuvent avoir un <b>fondu</b>, vers le blanc ou vers un 2<sup>e</sup> stylo.</td></tr>
+<tr><td><b>Reflets</b></td><td>Liserés le long des bords tournés vers la lumière, éclats ✦ et bulles.</td></tr>
+<tr><td><b>Outline</b></td><td>Un contour épais autour de chaque lettre, fait de plusieurs passes, avec des coins ronds ou pointus.</td></tr>
+<tr><td><b>Bloc 3D</b></td><td>Le relief classique : l'épaisseur part dans une direction (8 flèches ou un angle). Faces en contour, en « code-barre » ou les deux.</td></tr>
+<tr><td><b>2<sup>e</sup> contour</b></td><td>Un contour épais autour de toute la pièce.</td></tr>
+<tr><td><b>Gouttes</b></td><td>Des coulures qui pendent des lettres. L'Outline les entoure et le Fill continue dedans.</td></tr>
+<tr><td><b>Déformer</b></td><td>Arc, Arche, Vague, Drapeau, Renflement, Pincement, Perspective, Enveloppe libre (8 poignées) ou Le long d'un tracé. Les lettres peuvent être déformées ou rester droites. Juste après le Texte, tout suit la déformation. À la fin de la recette, toute la pièce est tordue d'un bloc.</td></tr>
+</table>
+<div class="astuce"><b>L'ordre compte.</b> Par exemple, des Gouttes placées après le Bloc 3D coulent depuis le relief. Placées avant, elles coulent depuis les lettres.</div>
+<p><b>Aplatir en dessin</b> (Cmd+Alt+A) : fige un calque ou un groupe en un simple dessin. L'original est gardé, caché : l'œil le remontre.</p>
+</section>
+
+<section id="traits">
+<h2>8. Effets sur les traits</h2>
+<ul>
+<li><b>Remplir de hachures :</b> remplit les formes fermées de traits parallèles (écart, angle, croisées), en laissant vides les trous des lettres. Les hachures peuvent avoir leur propre stylo.</li>
+<li><b>Ombre portée :</b> décale les formes dans une direction et ne trace que ce qui dépasse, en contour et/ou hachuré.</li>
+<li><b>Bordure :</b> rectangle, rectangle arrondi, ou contour qui suit le dessin.</li>
+<li><b>Incliner en 3D :</b> bascule le dessin en perspective. Glisse sur l'aperçu pour l'incliner.</li>
+<li><b>Extruder en 3D :</b> les formes fermées deviennent des volumes (épaisseur, chanfrein), qu'on peut tourner.</li>
+<li><b>Ombre 3D :</b> pose le dessin ou l'objet au-dessus du sol, sous une lumière, et trace son ombre.</li>
+<li><b>Gomme</b> (touche E) et <b>Ciseaux</b> (touche C) : la gomme efface ce qu'elle touche (taille avec [ et ]). Les ciseaux retirent le morceau de trait entre deux croisements (Maj+clic : le trait entier). Les retouches suivent le calque si tu le déplaces.</li>
+</ul>
+</section>
+
+<section id="importer">
+<h2>9. Importer un SVG ou un objet 3D</h2>
+<ul>
+<li><b>Importer un SVG</b> (Cmd+Maj+I) : le dessin devient un calque à sa taille réelle. Chaque couleur du fichier reçoit un stylo.</li>
+<li><b>Importer un objet 3D (STL)</b> (Cmd+Maj+D) : seules les arêtes visibles sont tracées. Oriente-le avec les boutons Face / Dessus / Droite / Iso, les curseurs, ou en glissant sur l'aperçu. <b>Remplir les faces</b> ajoute des traits « code-barre ».</li>
+</ul>
+</section>
+
+<section id="groupes">
+<h2>10. Groupes, Mosaïque, Masque, Combiner</h2>
+<p><b>Grouper :</b> choisis plusieurs calques (Cmd+clic) puis Cmd+G, ou glisse un calque sur un autre. <b>Dissocier :</b> Cmd+Maj+G. Dans un groupe, la photo est partagée : elle est réglée une seule fois pour tous les calques.</p>
+<p>Avec le groupe choisi, <b>＋ Ajouter une étape ou un effet</b> propose :</p>
+<ul>
+<li><b>Mosaïque :</b> découpe la surface en cases (colonnes × lignes) ; chaque case montre un calque. Rotation des cases, rotation au hasard, mode « cartes jetées ». Clique sur une case pour la régler à la main.</li>
+<li><b>Masque :</b> évide les traits sous un autre calque, avec une marge, ou ne garde que ce qui est dessous.</li>
+<li><b>Combiner :</b> Union, Soustraction, Intersection ou Exclusion entre deux calques, comme dans Illustrator ou Inkscape. Tout reste modifiable, même le texte.</li>
+<li><b>Bordure du groupe :</b> un seul cadre autour de tout le groupe.</li>
+</ul>
+</section>
+
+<section id="couleurs">
+<h2>11. Stylos et couleurs</h2>
+<p>Jusqu'à <b>8 stylos</b>. Dans la liste <b>Stylos</b>, clique sur la pastille pour changer la couleur, et règle l'épaisseur de la pointe en mm. <b>＋ Ajouter un stylo</b> en ajoute un.</p>
+<p>L'étape <b>Répartir en couleurs</b> (après une vectorisation) partage les traits entre les stylos cochés :</p>
+<ul>
+<li><b>Par ton :</b> le plus sombre au stylo le plus foncé. L'option <b>Mélange</b> mêle un peu les couleurs voisines.</li>
+<li><b>Au hasard :</b> chaque trait à un stylo au hasard (🎲 Nouveau tirage).</li>
+<li><b>Couleur de la photo :</b> chaque morceau prend le stylo le plus proche de la couleur de la photo.</li>
+</ul>
+<p><b>🎨 Proposer les couleurs de la photo</b> choisit des couleurs bien distinctes. Remplace-les ensuite par celles de tes vrais stylos.</p>
+</section>
+
+<section id="exporter">
+<h2>12. Feuille et exports</h2>
+<ul>
+<li><b>Feuille :</b> A5, A4, A3, A2 ou Personnalisé (de 20 à 2000 mm), portrait ou paysage. La <b>Marge</b> (10 mm par défaut) est en pointillés sur la feuille.</li>
+<li><b>Exporter en SVG</b> (Cmd+E) : pour Inkscape, Illustrator ou une autre machine.</li>
+<li><b>Exporter en image</b> (Cmd+Maj+E) : PNG, JPG, TIFF, WEBP ou BMP, de 72 à 600 ppp, fond blanc ou transparent. L'image montre la feuille comme elle sera tracée.</li>
+<li><b>Affichage &gt; Épaisseur réelle du stylo :</b> décoche-la pour voir les traits en fin quand tu zoomes.</li>
+</ul>
+</section>
+
+<section id="machine">
+<h2>13. Tracer avec la machine</h2>
+<p>Le bouton <b>Machine</b> (Cmd+Maj+M) montre ton document côté table traçante. <b>Composer</b> (Cmd+Maj+C) ramène au dessin.</p>
+<ul>
+<li><b>À gauche :</b> l'ordre de passage des stylos (glisse pour le changer) et les réglages de ta table : vitesses, commandes du stylo (M3 / M5 pour un servo GRBL), temps d'attente, origine, décalage, surface, optimisation des trajets. Ils sont gardés pour tous tes projets.</li>
+<li><b>Au centre :</b> la simulation. <b>▶ Lecture</b> rejoue le tracé (× 1 = vitesse réelle, jusqu'à × 100). <b>Déplacements à vide</b> montre les trajets stylo levé en pointillés orange.</li>
+<li><b>À droite :</b> les fichiers. Un seul GCODE avec une pause <code>M0</code> à chaque changement de stylo, et/ou un GCODE par stylo, et/ou un SVG par stylo. La durée estimée est affichée.</li>
+</ul>
+<div class="astuce"><b>Changer de stylo.</b> Avec un seul GCODE, la machine s'arrête à chaque pause <code>M0</code> : change le stylo, puis relance le tracé depuis ton logiciel d'envoi.</div>
+</section>
+
+<section id="plugins">
+<h2>14. Plugins</h2>
+<p>Les plugins ajoutent de nouvelles étapes. <b>Fichier &gt; Plugins…</b> (Cmd+Maj+P) ouvre leur fenêtre : une carte par plugin, une case <b>Activé</b>, <b>Installer un plugin…</b> (un <code>.zip</code> ou un dossier) et <b>Créer un plugin vide…</b> (un modèle à modifier, pour les développeurs).</p>
+<ul>
+<li><b>Gouttes</b> est fourni avec l'appli.</li>
+<li><b>Pochoir</b> est un exemple à installer : il réduit une photo à quelques couches de tons, ajoute des ponts et met un stylo par couche.</li>
+</ul>
+<p>Les étapes des plugins sont marquées 🧩. Si un projet utilise un plugin absent, l'étape est gardée avec ses réglages, mais elle est sautée.</p>
+</section>
+
+<section id="raccourcis">
+<h2>15. Raccourcis clavier</h2>
+<p>Sur Windows, remplace Cmd par Ctrl. Maj = Shift.</p>
+<table class="raccourcis">
+<tr><td>Cmd+N / Cmd+O / Cmd+S</td><td>Nouveau / Ouvrir / Enregistrer</td></tr>
+<tr><td>Cmd+I</td><td>Ajouter une image</td></tr>
+<tr><td>Cmd+Maj+I</td><td>Importer un SVG</td></tr>
+<tr><td>Cmd+Maj+D</td><td>Importer un objet 3D (STL)</td></tr>
+<tr><td>Cmd+E / Cmd+Maj+E</td><td>Exporter en SVG / en image</td></tr>
+<tr><td>Cmd+Z / Cmd+Maj+Z</td><td>Annuler / Rétablir</td></tr>
+<tr><td>Cmd+K</td><td>Recadrer la photo</td></tr>
+<tr><td>E / C</td><td>Gomme / Ciseaux ([ et ] : taille de la gomme)</td></tr>
+<tr><td>Cmd+T</td><td>Planche d'essais</td></tr>
+<tr><td>Cmd+G / Cmd+Maj+G</td><td>Grouper / Dissocier</td></tr>
+<tr><td>Cmd+Alt+A</td><td>Aplatir en dessin</td></tr>
+<tr><td>Cmd+↑ / Cmd+↓</td><td>Monter / descendre l'étape choisie</td></tr>
+<tr><td>Suppr</td><td>Retirer l'étape choisie</td></tr>
+<tr><td>Cmd+0 / Cmd+1</td><td>Feuille entière / Taille réelle</td></tr>
+<tr><td>Cmd+Maj+C / Cmd+Maj+M</td><td>Composer / Machine</td></tr>
+<tr><td>Cmd+Maj+P</td><td>Plugins</td></tr>
+<tr><td>Échap</td><td>Quitter l'outil en cours</td></tr>
+</table>
+</section>
+
+<section id="aide">
+<h2>16. Problèmes fréquents</h2>
+<dl>
+<dt>Le Mac refuse d'ouvrir l'appli.</dt><dd>Réglages Système &gt; Confidentialité et sécurité &gt; « Ouvrir quand même » (voir <a href="#installer">Installer</a>).</dd>
+<dt>Chrome bloque le téléchargement.</dt><dd>Clique sur la flèche des téléchargements, puis « Conserver », ou télécharge avec Safari ou Firefox.</dd>
+<dt>Le calcul est lent.</dt><dd>Baisse la <b>Finesse du calcul</b> dans l'étape Image, ou la « Résolution du calcul » du Sketch. Le premier calcul après le lancement est aussi un peu plus long.</dd>
+<dt>Une étape affiche « ⚠ plugin absent ».</dt><dd>Le projet vient d'un ordinateur qui avait ce plugin. Installe-le avec <b>Gérer les plugins…</b></dd>
+<dt>Un dessin dépasse de la feuille.</dt><dd>Choisis le calque puis <b>Ajuster à la feuille</b>.</dd>
+<dt>Tu as trouvé un bug ou tu as une idée ?</dt><dd><a href="https://github.com/eatyone/aad-studio-beta/issues/new/choose">Écris-nous sur GitHub</a>.</dd>
+</dl>
+</section>
+
+</main>
+</div>
+<footer><div class="wrap"><span>© 2026 AAD Studio · Guillaume (eatyone)</span><span>Hébergé gratuitement sur GitHub Pages</span></div></footer>
+</body>
+</html>

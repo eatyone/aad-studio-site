@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User manual — AAD Studio</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="./">AAD <span>Studio</span></a>
+  <nav><a href="./">Home</a><a href="./#styles">Styles</a><a href="./#graffiti">Graffiti</a><a href="manual.html">Manual</a><a href="./#beta">Download</a></nav>
+  <div class="langue"><a href="../manuel.html">FR</a><a class="on" href="manual.html">EN</a></div>
+</div></header>
+<div class="wrap manuel">
+<aside class="sommaire"><b>Contents</b><a href="#installer">1. Install AAD Studio</a><a href="#fenetre">2. The window</a><a href="#premier">3. Your first drawing in 5 minutes</a><a href="#calques">4. Layers and recipes</a><a href="#photo">5. Drawing a photo</a><a href="#creations">6. Creations and text</a><a href="#graffiti">7. Styling a graffiti piece</a><a href="#traits">8. Effects on lines</a><a href="#importer">9. Importing an SVG or a 3D object</a><a href="#groupes">10. Groups, Mosaic, Mask, Combine</a><a href="#couleurs">11. Pens and colours</a><a href="#exporter">12. Sheet and exports</a><a href="#machine">13. Plotting with the machine</a><a href="#plugins">14. Plugins</a><a href="#raccourcis">15. Keyboard shortcuts</a><a href="#aide">16. Common problems</a></aside>
+<main>
+<h1>User manual</h1>
+<p class="chapeau">Everything you need to turn your image into a pen-plotted drawing. Version 0.1.0 BETA.</p>
+<section id="installer">
+<h2>1. Install AAD Studio</h2>
+<p>Download the file for your computer from the <a href="./#beta">home page</a>:</p>
+<ul>
+<li><b>Mac Apple Silicon</b> (M1, M2, M3, M4): <code>.dmg</code> file.</li>
+<li><b>Mac Intel</b>: <code>.dmg</code> file. Requires macOS 15 or later.</li>
+<li><b>Windows 10 / 11</b>: portable <code>.zip</code> file, nothing to install.</li>
+</ul>
+<h3>On Mac</h3>
+<ol>
+<li>Open the <code>.dmg</code> and drag <b>AAD Studio</b> into the <b>Applications</b> folder.</li>
+<li>Launch the app. The first time, macOS blocks it because it is not signed by Apple yet.</li>
+<li>Go to <b>System Settings &gt; Privacy &amp; Security</b>, scroll down and click <b>“Open Anyway”</b>. You only need to do this once.</li>
+</ol>
+<h3>On Windows</h3>
+<ol>
+<li>Right-click the <code>.zip</code> &gt; <b>Extract All</b>, then open the extracted folder.</li>
+<li>Double-click <b>AAD Studio.exe</b>. If Windows shows “Windows protected your PC”, click <b>More info</b>, then <b>Run anyway</b>.</li>
+</ol>
+<div class="astuce"><b>Language.</b> On first launch, AAD Studio uses your computer's language. To change it: <b>View &gt; Langue / Language</b>. The app offers to restart and reopens your project.</div>
+</section>
+
+<section id="fenetre">
+<h2>2. The window</h2>
+<img class="capture" src="../images/interface_en.png" alt="The AAD Studio window">
+<ul>
+<li><b>At the top, the toolbar.</b> One colour per family: blue for files, green to add things (image, SVG, 3D object, creation), orange for retouching (undo, crop, eraser, scissors), purple for the view (zoom, test sheet), red for export (SVG, PNG / JPG, GCODE). On the right, the <b>Compose</b> and <b>Machine</b> buttons.</li>
+<li><b>Just below:</b> the <b>Sheet</b> size, orientation, <b>Margin</b> and zoom.</li>
+<li><b>On the left:</b> the <b>Layers</b> list, the <b>Recipe</b> of the selected layer (its steps), then the <b>Pens</b>.</li>
+<li><b>In the middle:</b> the sheet, as it will be plotted.</li>
+<li><b>On the right:</b> the settings of the step selected in the recipe.</li>
+</ul>
+<div class="astuce"><b>The basic idea.</b> Each layer starts from a <b>source</b> (a photo, some text, a creation, an SVG, a 3D object). You add <b>steps</b> to it, like a recipe: vectorize, hatch, add a shadow… Every step can be changed at any time, and the drawing updates by itself.</div>
+</section>
+
+<section id="premier">
+<h2>3. Your first drawing in 5 minutes</h2>
+<ol>
+<li><b>Add a photo:</b> green <b>Image</b> button (Cmd+I). It appears on the sheet.</li>
+<li><b>Open the test sheet:</b> purple button (Cmd+T). Your photo is drawn in several styles at once.</li>
+<li><b>Pick a test</b> and click <b>★</b>: it becomes a layer.</li>
+<li><b>Fine-tune the settings</b> on the right. Also try <b>🎲 Surprise!</b> for random settings.</li>
+<li><b>Save your project</b> (Cmd+S). It is an <code>.aads</code> file.</li>
+<li><b>Switch to Machine</b> (button at the top right), check the simulation, then <b>Export GCODE</b>.</li>
+</ol>
+<p>On Windows, replace <b>Cmd</b> with <b>Ctrl</b> in every shortcut.</p>
+</section>
+
+<section id="calques">
+<h2>4. Layers and recipes</h2>
+<ul>
+<li><b>The eye</b> hides or shows a layer. The <b>checkbox</b> in front of a step pauses it.</li>
+<li><b>＋ Add a step</b> lists the steps available for this layer. <b>− Remove</b> (or the Delete key) removes the selected step. The source cannot be removed: delete the layer instead.</li>
+<li><b>Reorder steps:</b> ↑ / ↓ buttons, Cmd+↑ / Cmd+↓, or drag the step. The order changes the drawing. If an order is not possible, a message explains why.</li>
+<li><b>Move, scale, rotate:</b> the selected layer has a blue frame. Drag inside to move it, a corner to scale it, the round handle to rotate it (Shift: 15° steps). Exact values (X, Y, Width, Rotation) are at the bottom of the right panel, with <b>Fit to sheet</b> and <b>Center</b>.</li>
+<li><b>Undo / Redo:</b> Cmd+Z and Cmd+Shift+Z, up to 100 times. Everything can be undone: layers, steps, settings, pens, positions.</li>
+<li>Computing happens in the background: the window stays usable, and “Calculating…” shows at the bottom when it takes a while.</li>
+</ul>
+</section>
+
+<section id="photo">
+<h2>5. Drawing a photo</h2>
+<h3>Preparing the image</h3>
+<ul>
+<li><b>Image</b> (first step of the recipe): exposure, brightness, contrast, mirror, straighten. <b>Calculation detail</b> sets the precision: lower is faster.</li>
+<li><b>Crop</b> (Cmd+K): drag the handles, choose a ratio (1:1, 4:3, same as the sheet…), rotate by a quarter turn, then <b>Done</b>.</li>
+<li><b>Cut-out</b> (a step): keeps the subject and turns the background white. <b>AI</b> method (the model downloads once with a button) or <b>GrabCut</b> (for a subject on a plain background).</li>
+</ul>
+<h3>The six styles</h3>
+<table>
+<tr><td><b>Contour</b></td><td>The image's level lines.</td></tr>
+<tr><td><b>Spiral</b></td><td>A single spiral line that waves more strongly in dark areas.</td></tr>
+<tr><td><b>Wavy lines</b></td><td>Parallel lines that wave with the tones, at any angle.</td></tr>
+<tr><td><b>Stippling</b></td><td>Dots, circles, squares, triangles, a continuous line, or Voronoi / Delaunay cells.</td></tr>
+<tr><td><b>Sketch</b></td><td>Pencil strokes that seek the dark areas, as if drawn by hand.</td></tr>
+<tr><td><b>Flow lines</b></td><td>Lines that follow the shapes, tight in the dark, never touching.</td></tr>
+</table>
+<p>Each style has two levels of settings: the main ones, and <b>More settings ▸</b> for the details. All are in mm, degrees or %.</p>
+<h3>The test sheet</h3>
+<p>Cmd+T shows your photo in several styles side by side: <b>One test per style</b>, <b>Variants of a style</b> (6 random settings) or <b>Surprises</b>. Click a thumbnail to see and change its settings, then <b>★ Keep</b> to turn it into a layer.</p>
+<h3>Detail zones</h3>
+<p>To put more detail on a face, for example. Select the vectorization, then <b>＋ Draw a zone</b> (ellipse, rectangle or lasso). Settings apply either <b>inside the zones</b> or to <b>the rest of the image</b>. <b>Blend</b> smooths the transition between them.</p>
+</section>
+
+<section id="creations">
+<h2>6. Creations and text</h2>
+<p><b>＋ New creation</b> (below the layers, or the green <b>Creation</b> button) adds a drawing without an image: <b>Radial lines</b>, <b>Spirograph</b>, <b>Lissajous</b>, <b>Harmonograph</b>, <b>Flow field</b> or <b>Text</b>. Each one has ready-made <b>Presets…</b> and a 🎲 Surprise button.</p>
+<h3>Text</h3>
+<ul>
+<li><b>Letters:</b> <b>Outlines</b> (your computer's fonts, hollow letters) or <b>Single line</b> (one pen stroke, faster and cleaner).</li>
+<li><b>Size</b> = capital height in mm, then letter spacing (negative: letters overlap), line spacing and alignment.</li>
+<li><b>Letter overlap:</b> <b>Merge</b> (one single shape), <b>Stack</b> (the front letter hides the one behind: the graffiti look) or <b>Cross</b>.</li>
+<li><b>Letter style:</b> <b>Normal</b>, <b>Bubble</b> (puffed and rounded) or <b>Blocks</b> (big square blocks).</li>
+</ul>
+<h3>Working letter by letter</h3>
+<p><b>Aa Letters</b> button above the sheet, or double-click the text, then click a letter:</p>
+<ul>
+<li>drag = move, top dot = rotate, corners = scale;</li>
+<li>arrow keys: 0.5 mm (Shift: 5 mm), <b>Tab</b>: next letter, <b>Esc</b>: done;</li>
+<li>a <b>⇅</b> dot marks each crossing: one click swaps which letter goes on top, at that spot only;</li>
+<li><b>Arrows:</b> a green <b>+</b> dot marks each stroke end. Click it to add an arrow (Arrow, Point or Bar shape). <b>🎲 Random</b> places about 3 in 10.</li>
+</ul>
+</section>
+
+<section id="graffiti">
+<h2>7. Styling a graffiti piece</h2>
+<p>Layers of effects are added one by one with <b>＋ Add a step</b>, in the <b>Graffiti styling</b> section. Each one has its own pen.</p>
+<table>
+<tr><td><b>Fill</b></td><td>The inside of the letters. Choose a <b>split</b> (None, Straight, Wave, Zigzag) and drag its line right on the piece. The <b>TOP</b> and <b>BOTTOM</b> cards each have their own pen and fill: Lines, Crossed, Dots, Polka dots, Concentric, Solid, Waves, Zigzag or Empty. Lines and Dots can <b>fade</b>, towards white or towards a second pen.</td></tr>
+<tr><td><b>Highlights</b></td><td>Thin lines along the edges facing the light, sparkles ✦ and bubbles.</td></tr>
+<tr><td><b>Outline</b></td><td>A thick outline around each letter, made of several passes, with round or sharp corners.</td></tr>
+<tr><td><b>3D block</b></td><td>The classic relief: the depth goes in one direction (8 arrows or an angle). Faces as outline, “barcode” or both.</td></tr>
+<tr><td><b>2nd outline</b></td><td>A thick outline around the whole piece.</td></tr>
+<tr><td><b>Drips</b></td><td>Drips hanging from the letters. The Outline wraps them and the Fill continues inside.</td></tr>
+<tr><td><b>Distort</b></td><td>Arc, Arch, Wave, Flag, Bulge, Pinch, Perspective, Free envelope (8 handles) or Along a path. Letters can be distorted or stay straight. Right after the Text, everything follows the distortion. At the end of the recipe, the whole piece bends as one.</td></tr>
+</table>
+<div class="astuce"><b>Order matters.</b> For example, Drips placed after the 3D block fall from the relief. Placed before it, they fall from the letters.</div>
+<p><b>Flatten into a drawing</b> (Cmd+Alt+A): freezes a layer or a group into a plain drawing. The original is kept, hidden: the eye shows it again.</p>
+</section>
+
+<section id="traits">
+<h2>8. Effects on lines</h2>
+<ul>
+<li><b>Fill with hatching:</b> fills closed shapes with parallel lines (spacing, angle, crossed), leaving the holes of letters empty. Hatching can have its own pen.</li>
+<li><b>Drop shadow:</b> shifts the shapes in one direction and only draws what sticks out, as outline and/or hatching.</li>
+<li><b>Border:</b> rectangle, rounded rectangle, or an outline that follows the drawing.</li>
+<li><b>Tilt in 3D:</b> tips the drawing in perspective. Drag on the preview to tilt it.</li>
+<li><b>Extrude in 3D:</b> closed shapes become volumes (thickness, chamfer) that you can rotate.</li>
+<li><b>3D shadow:</b> places the drawing or object above the ground, under a light, and draws its shadow.</li>
+<li><b>Eraser</b> (E key) and <b>Scissors</b> (C key): the eraser removes what it touches (size with [ and ]). The scissors remove the piece of line between two crossings (Shift+click: the whole line). Retouches follow the layer when you move it.</li>
+</ul>
+</section>
+
+<section id="importer">
+<h2>9. Importing an SVG or a 3D object</h2>
+<ul>
+<li><b>Import an SVG</b> (Cmd+Shift+I): the drawing becomes a layer at its real size. Each colour in the file gets a pen.</li>
+<li><b>Import a 3D object (STL)</b> (Cmd+Shift+D): only visible edges are drawn. Orient it with the Front / Top / Right / Iso buttons, the sliders, or by dragging on the preview. <b>Fill the faces</b> adds “barcode” lines.</li>
+</ul>
+</section>
+
+<section id="groupes">
+<h2>10. Groups, Mosaic, Mask, Combine</h2>
+<p><b>Group:</b> select several layers (Cmd+click) then Cmd+G, or drag one layer onto another. <b>Ungroup:</b> Cmd+Shift+G. In a group, the photo is shared: it is set up once for all layers.</p>
+<p>With the group selected, <b>＋ Add a step or an effect</b> offers:</p>
+<ul>
+<li><b>Mosaic:</b> splits the area into cells (columns × rows); each cell shows one layer. Cell rotation, random rotation, “scattered cards” mode. Click a cell to set it by hand.</li>
+<li><b>Mask:</b> cuts out the lines under another layer, with a margin, or keeps only what is underneath.</li>
+<li><b>Combine:</b> Union, Subtraction, Intersection or Exclusion between two layers, as in Illustrator or Inkscape. Everything stays editable, even the text.</li>
+<li><b>Group border:</b> a single frame around the whole group.</li>
+</ul>
+</section>
+
+<section id="couleurs">
+<h2>11. Pens and colours</h2>
+<p>Up to <b>8 pens</b>. In the <b>Pens</b> list, click the dot to change the colour, and set the tip width in mm. <b>＋ Add a pen</b> adds one.</p>
+<p>The <b>Split into colors</b> step (after a vectorization) shares the lines between the checked pens:</p>
+<ul>
+<li><b>By tone:</b> darkest to the darkest pen. The <b>Mix</b> option blends neighbouring colours a little.</li>
+<li><b>Random:</b> each line gets a random pen (🎲 New draw).</li>
+<li><b>Photo color:</b> each piece takes the pen closest to the photo's colour.</li>
+</ul>
+<p><b>🎨 Suggest colors from the photo</b> picks clearly different colours. Then replace them with your real pens' colours.</p>
+</section>
+
+<section id="exporter">
+<h2>12. Sheet and exports</h2>
+<ul>
+<li><b>Sheet:</b> A5, A4, A3, A2 or Custom (20 to 2000 mm), portrait or landscape. The <b>Margin</b> (10 mm by default) is dotted on the sheet.</li>
+<li><b>Export as SVG</b> (Cmd+E): for Inkscape, Illustrator or another machine.</li>
+<li><b>Export as image</b> (Cmd+Shift+E): PNG, JPG, TIFF, WEBP or BMP, from 72 to 600 dpi, white or transparent background. The image shows the sheet as it will be plotted.</li>
+<li><b>View &gt; Actual pen thickness:</b> uncheck it to see thin lines when zooming in.</li>
+</ul>
+</section>
+
+<section id="machine">
+<h2>13. Plotting with the machine</h2>
+<p>The <b>Machine</b> button (Cmd+Shift+M) shows your document from the plotter's side. <b>Compose</b> (Cmd+Shift+C) brings you back to the drawing.</p>
+<ul>
+<li><b>Left:</b> the pen order (drag to change it) and your plotter settings: speeds, pen commands (M3 / M5 for a GRBL servo), wait times, origin, offset, area, path optimization. They are kept for all your projects.</li>
+<li><b>Middle:</b> the simulation. <b>▶ Play</b> replays the plot (× 1 = real speed, up to × 100). <b>Travel moves</b> shows pen-up moves as orange dotted lines.</li>
+<li><b>Right:</b> the files. A single GCODE with an <code>M0</code> pause at each pen change, and/or one GCODE per pen, and/or one SVG per pen. The estimated time is shown.</li>
+</ul>
+<div class="astuce"><b>Changing pens.</b> With a single GCODE, the machine stops at each <code>M0</code> pause: change the pen, then resume the plot from your sender software.</div>
+</section>
+
+<section id="plugins">
+<h2>14. Plugins</h2>
+<p>Plugins add new steps. <b>File &gt; Plugins…</b> (Cmd+Shift+P) opens their window: one card per plugin, an <b>Enabled</b> checkbox, <b>Install a plugin…</b> (a <code>.zip</code> or a folder) and <b>Create an empty plugin…</b> (a template to edit, for developers).</p>
+<ul>
+<li><b>Drips</b> comes with the app.</li>
+<li><b>Stencil</b> is an example to install: it reduces a photo to a few tone layers, adds bridges and uses one pen per layer.</li>
+</ul>
+<p>Plugin steps are marked 🧩. If a project uses a missing plugin, the step is kept with its settings but skipped.</p>
+</section>
+
+<section id="raccourcis">
+<h2>15. Keyboard shortcuts</h2>
+<p>On Windows, replace Cmd with Ctrl.</p>
+<table class="raccourcis">
+<tr><td>Cmd+N / Cmd+O / Cmd+S</td><td>New / Open / Save</td></tr>
+<tr><td>Cmd+I</td><td>Add an image</td></tr>
+<tr><td>Cmd+Shift+I</td><td>Import an SVG</td></tr>
+<tr><td>Cmd+Shift+D</td><td>Import a 3D object (STL)</td></tr>
+<tr><td>Cmd+E / Cmd+Shift+E</td><td>Export as SVG / as image</td></tr>
+<tr><td>Cmd+Z / Cmd+Shift+Z</td><td>Undo / Redo</td></tr>
+<tr><td>Cmd+K</td><td>Crop the photo</td></tr>
+<tr><td>E / C</td><td>Eraser / Scissors ([ and ]: eraser size)</td></tr>
+<tr><td>Cmd+T</td><td>Test sheet</td></tr>
+<tr><td>Cmd+G / Cmd+Shift+G</td><td>Group / Ungroup</td></tr>
+<tr><td>Cmd+Alt+A</td><td>Flatten into a drawing</td></tr>
+<tr><td>Cmd+↑ / Cmd+↓</td><td>Move the selected step up / down</td></tr>
+<tr><td>Delete</td><td>Remove the selected step</td></tr>
+<tr><td>Cmd+0 / Cmd+1</td><td>Whole sheet / Actual size</td></tr>
+<tr><td>Cmd+Shift+C / Cmd+Shift+M</td><td>Compose / Machine</td></tr>
+<tr><td>Cmd+Shift+P</td><td>Plugins</td></tr>
+<tr><td>Esc</td><td>Leave the current tool</td></tr>
+</table>
+</section>
+
+<section id="aide">
+<h2>16. Common problems</h2>
+<dl>
+<dt>My Mac won't open the app.</dt><dd>System Settings &gt; Privacy &amp; Security &gt; “Open Anyway” (see <a href="#installer">Install</a>).</dd>
+<dt>Chrome blocks the download.</dt><dd>Click the downloads arrow, then “Keep”, or download with Safari or Firefox.</dd>
+<dt>Computing is slow.</dt><dd>Lower the <b>Calculation detail</b> in the Image step, or the Sketch's “Calculation resolution”. The first computation after launch also takes a little longer.</dd>
+<dt>A step shows “⚠ plugin missing”.</dt><dd>The project comes from a computer that had this plugin. Install it with <b>Manage plugins…</b></dd>
+<dt>A drawing goes off the sheet.</dt><dd>Select the layer, then <b>Fit to sheet</b>.</dd>
+<dt>Found a bug or have an idea?</dt><dd><a href="https://github.com/eatyone/aad-studio-beta/issues/new/choose">Tell us on GitHub</a>.</dd>
+</dl>
+</section>
+
+</main>
+</div>
+<footer><div class="wrap"><span>© 2026 AAD Studio · Guillaume (eatyone)</span><span>Hosted for free on GitHub Pages</span></div></footer>
+</body>
+</html>
