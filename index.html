@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AAD Studio — de l'image au tracé au stylo</title>
+<style>
+:root{--encre:#ececf1;--papier:#0f0f12;--carte:#17171c;--gris:#9a9aa6;--bleu:#4c8dff;--rouge:#ff4d6d;--orange:#ffb13b;--ligne:#26262e;--feuille:#f4f1ea}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--encre);background:var(--papier);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+header{position:sticky;top:0;background:rgba(15,15,18,.88);backdrop-filter:blur(6px);border-bottom:1px solid var(--ligne);z-index:5}
+header .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.logo{font-weight:800;font-size:20px;letter-spacing:.5px;text-decoration:none}
+.logo span{color:var(--bleu)}
+nav{display:flex;gap:22px;font-size:15px;margin-left:auto}
+nav a{text-decoration:none;color:var(--gris)}nav a:hover{color:var(--encre)}
+.langue{display:flex;border:1px solid var(--ligne);border-radius:8px;overflow:hidden;font-size:13px;font-weight:600}
+.langue a{padding:5px 10px;text-decoration:none}.langue .on{background:var(--encre);color:var(--papier)}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.plein{background:var(--orange);color:#111}.btn.vide{border:1.5px solid var(--encre)}
+.hero{padding:72px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1px;color:var(--rouge);border:1.5px solid var(--rouge);border-radius:20px;padding:3px 10px;margin-bottom:18px}
+h1{font-size:50px;line-height:1.08;margin:0 0 18px;letter-spacing:-1px}
+h1 em{font-style:normal;color:var(--orange)}
+.hero p{font-size:19px;color:#c4c4cc;margin:0 0 28px}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero small{display:block;margin-top:14px;color:var(--gris);font-size:13px}
+.hero img{width:100%;background:var(--feuille);border-radius:6px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px #000;transform:rotate(-1.5deg)}
+section{padding:64px 0;border-top:1px solid var(--ligne)}
+h2{font-size:32px;margin:0 0 10px;letter-spacing:-.5px}
+.intro{color:var(--gris);font-size:17px;margin:0 0 34px;max-width:680px}
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.etape{background:var(--carte);border:1px solid var(--ligne);border-radius:12px;padding:20px}
+.etape b{display:block;font-size:13px;color:var(--bleu);margin-bottom:6px}
+.etape h3{margin:0 0 6px;font-size:18px}.etape p{margin:0;color:var(--gris);font-size:14.5px}
+.styles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.carte{background:var(--carte);border:1px solid var(--ligne);border-radius:12px;overflow:hidden}
+.carte img{background:var(--feuille);display:block;width:100%;aspect-ratio:250/174;object-fit:cover;border-bottom:1px solid var(--ligne)}
+.carte div{padding:12px 16px}.carte h3{margin:0;font-size:16px}.carte p{margin:2px 0 0;color:var(--gris);font-size:13.5px}
+.graff{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.graff ul{padding-left:18px;margin:0;color:#c4c4cc}.graff li{margin:6px 0}
+.graff .images img{width:100%;background:var(--feuille);border-radius:6px;padding:10px;margin-bottom:12px}
+.fonctions{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fonction{padding:20px;border-left:3px solid var(--orange);background:var(--carte);border-radius:0 10px 10px 0}
+.fonction:nth-child(3n+2){border-color:var(--bleu)}.fonction:nth-child(3n){border-color:var(--rouge)}
+.fonction h3{margin:0 0 4px;font-size:16px}.fonction p{margin:0;color:var(--gris);font-size:14px}
+.capture img{width:100%;border-radius:12px;border:1px solid #2a2a30;box-shadow:0 14px 40px rgba(0,0,0,.18)}
+.beta{background:linear-gradient(180deg,#15151b,#0b0b0e);border-top:1px solid var(--ligne)}
+.beta .intro{color:#b9b9c2}
+.plateformes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px}
+.plateforme{border:1px solid #3a3a42;border-radius:12px;padding:22px}
+.plateforme h3{margin:0 0 4px}.plateforme p{margin:0 0 14px;color:#b9b9c2;font-size:14px}
+.plateforme .btn{background:var(--orange);color:#111;padding:9px 16px;font-size:14px}
+.beta .note{font-size:14px;color:#b9b9c2}.beta .note a{color:var(--orange)}
+footer{padding:30px 0;color:var(--gris);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between}
+@media(max-width:800px){nav{display:none}.langue{margin-left:auto}.hero .wrap,.graff{grid-template-columns:1fr}.etapes,.styles,.fonctions,.plateformes{grid-template-columns:1fr}h1{font-size:38px}footer .wrap{flex-direction:column;gap:6px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#">AAD <span>Studio</span></a>
+  <nav><a href="#principe">Principe</a><a href="#styles">Styles</a><a href="#graffiti">Graffiti</a><a href="#fonctions">Fonctions</a><a href="#beta">BETA</a></nav>
+  <div class="langue"><a class="on" href="#">FR</a><a href="#">EN</a></div>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <div class="badge">BETA PRIVÉE · 0.1.0</div>
+    <h1>De l'image au <em>tracé au stylo</em>.</h1>
+    <p>AAD Studio transforme tes photos, tes créations génératives et ton lettrage graffiti en dessins prêts pour une table traçante, jusqu'à 8 stylos.</p>
+    <div class="actions"><a class="btn plein" href="#beta">Rejoindre la BETA</a><a class="btn vide" href="#styles">Voir les styles</a></div>
+    <small>macOS (Apple Silicon et Intel) · Windows · gratuit pendant la BETA</small>
+  </div>
+  <img src="images/piece.png" alt="Pièce graffiti EATY tracée en 4 stylos">
+</div></div>
+
+<section id="principe"><div class="wrap">
+  <h2>Comment ça marche</h2>
+  <p class="intro">Un seul espace de travail : chaque calque part d'une source et empile des étapes que tu peux modifier à tout moment.</p>
+  <div class="etapes">
+    <div class="etape"><b>1</b><h3>Une source</h3><p>Une photo, un texte, une création générative, un SVG ou un objet 3D.</p></div>
+    <div class="etape"><b>2</b><h3>Un style</h3><p>Spirale, pointillisme, sketch… La planche d'essais compare les styles d'un coup d'œil.</p></div>
+    <div class="etape"><b>3</b><h3>Des couleurs</h3><p>Un stylo par couleur, choisi par ton, au hasard ou d'après l'image.</p></div>
+    <div class="etape"><b>4</b><h3>La machine</h3><p>GCODE pour GRBL (servo M3/M5), pauses pour changer de stylo, temps estimé.</p></div>
+  </div>
+</div></section>
+
+<section id="styles"><div class="wrap">
+  <h2>Six façons de dessiner une photo</h2>
+  <p class="intro">Chaque style a ses réglages et un bouton « Surprise » pour explorer. Ici, la même photo de phare.</p>
+  <div class="styles">
+    <div class="carte"><img src="images/contour.png" alt=""><div><h3>Contour</h3><p>Les lignes de niveau de l'image.</p></div></div>
+    <div class="carte"><img src="images/spirale.png" alt=""><div><h3>Spirale</h3><p>Un seul trait qui s'épaissit dans le sombre.</p></div></div>
+    <div class="carte"><img src="images/ondulees.png" alt=""><div><h3>Lignes ondulées</h3><p>Des vagues qui dessinent les tons.</p></div></div>
+    <div class="carte"><img src="images/pointillisme.png" alt=""><div><h3>Pointillisme</h3><p>Points, cercles, Voronoï, Delaunay.</p></div></div>
+    <div class="carte"><img src="images/sketch.png" alt=""><div><h3>Sketch</h3><p>Des traits de crayon, comme à la main.</p></div></div>
+    <div class="carte"><img src="images/flux.png" alt=""><div><h3>Lignes de flux</h3><p>Des lignes qui suivent les formes.</p></div></div>
+  </div>
+</div></section>
+
+<section id="graffiti"><div class="wrap graff">
+  <div>
+    <h2>Pensé pour le graffiti</h2>
+    <p class="intro">Le lettrage est au cœur d'AAD Studio : chaque lettre se travaille une à une, puis la pièce s'habille étape par étape.</p>
+    <ul>
+      <li>Styles Bubble, Blocs, flèches et pointes</li>
+      <li>Bloc 3D, outline, 2<sup>e</sup> contour, reflets et étoiles</li>
+      <li>Fill en fondu haut / bas, hachures pour le stylo</li>
+      <li>Gouttes et coulures, déformations (arc, vague, perspective)</li>
+    </ul>
+  </div>
+  <div class="images"><img src="images/graff_arc.png" alt="GRAFF en arc"><img src="images/graff_persp.png" alt="GRAFF en perspective"></div>
+</div></section>
+
+<section id="fonctions"><div class="wrap">
+  <h2>Et aussi</h2>
+  <p class="intro">Tout ce qu'il faut pour passer de l'idée à la feuille.</p>
+  <div class="fonctions">
+    <div class="fonction"><h3>Créations génératives</h3><p>Spirographe, Lissajous, harmonographe, champs de flux.</p></div>
+    <div class="fonction"><h3>Objets 3D</h3><p>STL ou extrusion de SVG, rotation, ombrage au trait.</p></div>
+    <div class="fonction"><h3>Mosaïque et groupes</h3><p>Mélange plusieurs styles dans une même pièce.</p></div>
+    <div class="fonction"><h3>Plugins</h3><p>Ajoute tes propres effets : Gouttes, Pochoir…</p></div>
+    <div class="fonction"><h3>Import et export</h3><p>SVG, PNG / JPG haute définition, GCODE.</p></div>
+    <div class="fonction"><h3>Rapide</h3><p>Calculs accélérés, aperçu en quelques millisecondes.</p></div>
+  </div>
+</div></section>
+
+<section class="capture"><div class="wrap">
+  <h2>L'interface</h2>
+  <p class="intro">Les calques à gauche, la feuille au centre, les réglages à droite. En français ou en anglais.</p>
+  <img src="images/interface.png" alt="Capture de l'interface d'AAD Studio">
+</div></section>
+
+<section id="beta" class="beta"><div class="wrap">
+  <h2>Rejoindre la BETA privée</h2>
+  <p class="intro">La BETA est gratuite et réservée aux testeurs invités. Tes retours aident à finir l'appli.</p>
+  <div class="plateformes">
+    <div class="plateforme"><h3>Mac Apple Silicon</h3><p>M1, M2, M3, M4 · fichier .dmg</p><a class="btn" href="#">Télécharger</a></div>
+    <div class="plateforme"><h3>Mac Intel</h3><p>macOS 15 ou plus · fichier .dmg</p><a class="btn" href="#">Télécharger</a></div>
+    <div class="plateforme"><h3>Windows</h3><p>Windows 10 / 11 · zip portable</p><a class="btn" href="#">Télécharger</a></div>
+  </div>
+  <p class="note">Pas encore invité ? <a href="#">Demande un accès</a>. Un bug, une idée ? <a href="#">Écris-nous sur GitHub</a>.</p>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 AAD Studio · Guillaume (eatyone)</span><span>Hébergé gratuitement sur GitHub Pages</span></div></footer>
+</body>
+</html>
